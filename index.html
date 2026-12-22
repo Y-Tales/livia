@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MERRY CHRISTMAS, LÍVIA • Presente de Natal do Pablo</title>
+  <meta name="description" content="Um presente especial de Natal do Pablo para a Lívia — diretamente de Gotham City.">
+  <meta name="theme-color" content="#060608">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- Textura cinematográfica & holofote desktop -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Canvas 2D de morcegos (zero neve!) -->
+  <canvas id="bats-canvas" aria-hidden="true"></canvas>
+
+  <!-- Áudio de fundo: Música do LEGO Batman -->
+  <audio id="bgm-audio" loop preload="auto">
+    <source src="assets/audio/musica.mp3" type="audio/mpeg">
+    <source src="assets/audio/musica.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Varal minimalista de luzinhas de Natal dark (revelado após abrir o presente) -->
+  <header class="xmas-lights" id="xmas-lights" aria-hidden="true">
+    <div class="xmas-wire"></div>
+    <div class="xmas-bulbs" id="xmas-bulbs"></div>
+  </header>
+
+  <!-- Controles flutuantes HUD (música + morcegos) -->
+  <div class="hud-controls" id="hud-controls" aria-label="Controles de experiência">
+    <button type="button" class="hud-btn" id="btn-audio" aria-label="Pausar ou tocar música" title="Música do LEGO Batman">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="hud-btn-label" id="audio-label">SOM ON</span>
+    </button>
+    <button type="button" class="hud-btn hud-btn--icon" id="btn-bats" aria-label="Alternar intensidade dos morcegos" title="Morcegos">
+      <svg class="icon-bat" viewBox="0 0 64 32" aria-hidden="true">
+        <path d="M32 6c-1.8 0-3 .8-3.8 2.2L26.5 4l-1.7 5.2C20.3 10.6 14 9 9.5 4 9.5 10.5 7 15.8 2 18.2c4.5 1 7.6 3.5 9.2 7.8 2.8-3.2 6.8-4.5 11.2-3.2 3.2 1 6.4 3.4 9.6 7.2 3.2-3.8 6.4-6.2 9.6-7.2 4.4-1.3 8.4 0 11.2 3.2 1.6-4.3 4.7-6.8 9.2-7.8-5-2.4-7.5-7.7-7.5-14.2-4.5 5-10.8 6.6-15.3 5.2L37.5 4l-1.7 4.2C35 6.8 33.8 6 32 6z"/>
+      </svg>
+      <span class="hud-btn-label" id="bats-label">MORCEGOS</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       ETAPA 1 — PRELOADER CINEMATOGRÁFICO (0% → 100%)
+       ========================================================= -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader-inner">
+      <svg class="preloader-bat" viewBox="0 0 120 56" aria-hidden="true">
+        <path d="M60 11c-2.8 0-4.6 1.2-5.8 3.2L51 7l-2.6 8.2C40.5 17.8 28.8 14.8 20.4 6c0 12-4.8 21.8-14.4 26.4 8.6 1.8 14.6 6.4 17.4 14.6 5.2-6 12.8-8.4 21-6 5.8 1.8 10.8 6 15.6 12.6 4.8-6.6 9.8-10.8 15.6-12.6 8.2-2.4 15.8 0 21 6 2.8-8.2 8.8-12.8 17.4-14.6-9.6-4.6-14.4-14.4-14.4-26.4-8.4 8.8-20.1 11.8-28 9.2L69 7l-3.2 7.2C64.6 12.2 62.8 11 60 11z"/>
+      </svg>
+      <p class="preloader-kicker">GOTHAM CITY • ESPECIAL DE NATAL</p>
+      <h1 class="preloader-title">MERRY CHRISTMAS</h1>
+      <div class="preloader-bar-wrap" aria-hidden="true">
+        <div class="preloader-bar-fill" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span>CARREGANDO ARQUIVO // 25.12</span>
+        <span id="preloader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ETAPA 2 — CAPA SOMBRIA DE PRESENTE (DESBLOQUEIO DE ÁUDIO)
+       ========================================================= -->
+  <section class="cover-gate" id="cover-gate" aria-label="Capa do presente de Natal">
+    <div class="cover-bg" aria-hidden="true">
+      <img src="assets/batman/batman-cover.jpg" alt="" class="cover-bg-img">
+      <div class="cover-batsignal"></div>
+      <div class="cover-scrim"></div>
+    </div>
+
+    <div class="cover-content">
+      <div class="cover-tag">
+        <span class="dot-red" aria-hidden="true"></span>
+        <span>GOTHAM CITY // ENTREGA ESPECIAL DE NATAL • 25.12</span>
+      </div>
+
+      <h2 class="cover-title">
+        UM PRESENTE<br>
+        DE NATAL<br>
+        <span>PARA LÍVIA</span>
+      </h2>
+
+      <p class="cover-sub">
+        DE: PABLO // NÍVEL DE ACESSO: SOMENTE PARA OS SEUS OLHOS
+      </p>
+
+      <button type="button" class="btn-open-gift" id="open-gift-btn">
+        <span class="btn-open-glow" aria-hidden="true"></span>
+        <span class="btn-open-text">ABRIR PRESENTE DE NATAL 🎁🦇</span>
+      </button>
+
+      <p class="cover-hint">Ative o som • Recomendado assistir até o final</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL — REVELADO APÓS O PLOT TWIST
+       ========================================================= -->
+  <main class="main-experience" id="main-experience" hidden>
+
+    <!-- HERO — PLOT TWIST FOFO DE MERRY CHRISTMAS -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="tag-pill">
+            <span>🎄 EDIÇÃO ESPECIAL DE NATAL • DE PABLO PARA LÍVIA</span>
+          </div>
+          <h1 class="hero-title">
+            MERRY<br>
+            CHRISTMAS,<br>
+            <span>LÍVIA!</span>
+          </h1>
+          <p class="hero-subtitle">
+            Ok, chega de mistério sombrio... Feliz Natal, meu amor! Preparei esse cantinho de Gotham só pra comemorar nós dois 💛🦇
+          </p>
+          <div class="hero-badges">
+            <span class="stamp-badge">XMAS // 2026</span>
+            <span class="stamp-badge stamp-badge--gold">GOTHAM EDITION</span>
+            <span class="stamp-badge stamp-badge--red">25.12</span>
+          </div>
+          <a href="#video-feature" class="scroll-cue">
+            <span>VER PRESENTE #01</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hud-frame hero-photo-frame">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="frame-top-meta">
+              <span>CAM // PORTA-DA-LÍVIA</span>
+              <span class="rec-dot">REC ●</span>
+            </div>
+            <div class="hero-img-wrap">
+              <img src="assets/batman/batman-roses.jpg" alt="Batman de smoking segurando um buquê de rosas vermelhas">
+            </div>
+            <div class="frame-bottom-meta">
+              <span>DE: PABLO</span>
+              <span>PARA: LÍVIA ★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUE PRINCIPAL — VÍDEO DO PRIMEIRO BEIJO -->
+    <section class="section video-section" id="video-feature">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">BAT-COMPUTADOR // PRESENTE #01 • ARQUIVO FAVORITO</p>
+          <h2 class="section-title">A primeira vez que a gente se beijou</h2>
+          <p class="section-sub">O registro mais importante de toda Gotham</p>
+        </div>
+
+        <div class="hud-frame video-frame reveal">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="frame-top-meta">
+            <span>ARQUIVO // PRIMEIRO-BEIJO.MP4</span>
+            <span>★ PRIORIDADE MÁXIMA</span>
+          </div>
+
+          <div class="video-player" id="video-player">
+            <video id="kiss-video" playsinline preload="metadata" poster="assets/video/primeiro-beijo-poster.jpg">
+              <source src="assets/video/primeiro-beijo.mp4" type="video/mp4">
+            </video>
+
+            <button type="button" class="video-big-play" id="video-big-play" aria-label="Reproduzir vídeo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+
+            <div class="video-controls" id="video-controls">
+              <button type="button" class="vc-btn" id="vc-toggle" aria-label="Play ou Pause">
+                <svg class="vc-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="vc-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <div class="vc-progress" id="vc-progress" role="slider" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="vc-progress-fill" id="vc-progress-fill"></div>
+              </div>
+              <span class="vc-time" id="vc-time">0:00 / 0:04</span>
+              <button type="button" class="vc-btn" id="vc-full" aria-label="Tela cheia">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA EDITORIAL BENTO GRID NOIR -->
+    <section class="section gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">DOSSIÊ DE NATAL • 25.12 // ARQUIVOS CLASSIFICADOS</p>
+          <h2 class="section-title">NOSSAS MEMÓRIAS</h2>
+          <p class="section-sub">Toque em qualquer foto para abrir em tela cheia</p>
+        </div>
+
+        <!-- BLOCO 1 (Fotos 01 a 05 — com legendas exatas) -->
+        <div class="bento-grid bento-grid--1">
+          <article class="photo-card span-2 tall reveal" data-index="0">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 01 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 01</span>
+                <img src="assets/casal/01-primeiro-evento.jpg" alt="Nosso primeiro evento juntos (combinando de óculos ainda)" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">Nosso primeiro evento juntos (combinando de óculos ainda 🤏)</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="1">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 02 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 02</span>
+                <img src="assets/casal/02-melhores-amigos.jpg" alt="A gente com os nossos melhores amigos" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">A gente com os nossos melhores amigos</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="2">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 03 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 03</span>
+                <img src="assets/casal/03-primeiro-date.jpg" alt="Primeiro date nosso oficial, dia dos namorados" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">Primeiro date nosso oficial, dia dos namorados, meu pai me perseguindo cheio de ódio e a primeira vez que dormi na sua casa</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="3">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 04 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 04</span>
+                <img src="assets/casal/04-centro-cidade.jpg" alt="Primeira vez indo pro centro da cidade" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">Primeira vez indo pro centro da cidade e não pude deixar de fotografar a sua beleza descomunal moggando-o todos ao redor</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="4">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 05 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 05</span>
+                <img src="assets/casal/05-aniversario-mae.jpg" alt="A gente no aniversário da minha mãe" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">A gente no aniversário da minha mãe, de novo comida japonesa, você disputando queda de braço com o italo</p>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERLÚDIO 1 — UM NATAL EM GOTHAM • BRUCE & SELINA -->
+      <div class="gotham-interlude reveal">
+        <img src="assets/batman/gotham-interlude-1.jpg" alt="Bruce Wayne e Selina Kyle à noite em Gotham" loading="lazy" decoding="async">
+        <div class="interlude-scrim" aria-hidden="true"></div>
+        <div class="container interlude-copy">
+          <p class="interlude-tag">UM NATAL EM GOTHAM • BRUCE &amp; SELINA</p>
+          <blockquote class="interlude-quote">
+            “Até na noite mais escura de Gotham, o Natal fica mais brilhante com você.”
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- BLOCO 2 (Fotos 06 a 10 — 06/07/08 com legendas exatas, 09/10 sem legenda) -->
+        <div class="bento-grid bento-grid--2">
+          <article class="photo-card span-2 wide reveal" data-index="5">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 06 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 06</span>
+                <img src="assets/casal/06-seus-olhos.jpg" alt="Se meus olhos te cantassem como cantam os teus" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption photo-caption--poem">“Se meus olhos te cantassem como cantam os teus<br><br>Eu ficaria bem, Tu ficaria bem”</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="6">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 07 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 07</span>
+                <img src="assets/casal/07-praia-coco.jpg" alt="A gente indo pra praia pela primeira juntos" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">A gente indo pra praia pela primeira juntos, muito sol, muitas risadas, água de coco e uma foto INCRÍVEL que marcello tirou nossa</p>
+            </button>
+          </article>
+
+          <article class="photo-card reveal" data-index="7">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir foto 08 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 08</span>
+                <img src="assets/casal/08-livia-tuyo.jpg" alt="Sua primeira foto com o Tuyo, segurando-o nos braços" loading="lazy" decoding="async">
+              </div>
+              <p class="photo-caption">Sua primeira foto com o Tuyo, segurando-o nos braços, tal como você segurará Benjamin em breve</p>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="8">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 09 em tela cheia">
+              <div class="photo-media photo-media--landscape">
+                <span class="file-chip">FILE // 09</span>
+                <img src="assets/casal/09-beijo-por-do-sol.jpg" alt="Memória 09" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="9">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 10 em tela cheia">
+              <div class="photo-media photo-media--landscape">
+                <span class="file-chip">FILE // 10</span>
+                <img src="assets/casal/10-pier-agua.jpg" alt="Memória 10" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERLÚDIO 2 — UM NATAL EM GOTHAM • BATMAN & MULHER-GATO -->
+      <div class="gotham-interlude gotham-interlude--alt reveal">
+        <img src="assets/batman/gotham-interlude-2.jpg" alt="Batman e Mulher-Gato abraçados na chuva em Gotham" loading="lazy" decoding="async">
+        <div class="interlude-scrim" aria-hidden="true"></div>
+        <div class="container interlude-copy">
+          <p class="interlude-tag">UM NATAL EM GOTHAM • BATMAN &amp; MULHER-GATO</p>
+          <blockquote class="interlude-quote">
+            “Até o Cavaleiro das Trevas se rende no Natal.”
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- BLOCO 3 (Fotos 11 a 16 — sem legendas inventadas, apenas FILE // XX) -->
+        <div class="bento-grid bento-grid--3">
+          <article class="photo-card photo-card--clean reveal" data-index="10">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 11 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 11</span>
+                <img src="assets/casal/11-espelho-moletom.jpg" alt="Memória 11" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="11">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 12 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 12</span>
+                <img src="assets/casal/12-beijo-bochecha.jpg" alt="Memória 12" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="12">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 13 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 13</span>
+                <img src="assets/casal/13-pijama-xadrez.jpg" alt="Memória 13" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="13">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 14 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 14</span>
+                <img src="assets/casal/14-noite-sorriso.jpg" alt="Memória 14" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="14">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 15 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 15</span>
+                <img src="assets/casal/15-alianca.jpg" alt="Memória 15" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+
+          <article class="photo-card photo-card--clean reveal" data-index="15">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <button type="button" class="photo-btn" aria-label="Abrir arquivo 16 em tela cheia">
+              <div class="photo-media">
+                <span class="file-chip">FILE // 16</span>
+                <img src="assets/casal/16-infancia.jpg" alt="Memória 16" loading="lazy" decoding="async">
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO FINAL — CARTA / POEMA DE NATAL DO PABLO -->
+    <section class="section letter-section" id="carta">
+      <div class="container">
+        <div class="letter-card reveal">
+          <div class="letter-backdrop" aria-hidden="true">
+            <img src="assets/batman/gotham-shadow.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="letter-scrim" aria-hidden="true"></div>
+
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="letter-inner">
+            <div class="letter-meta">
+              <span>MERRY CHRISTMAS • DE PABLO PARA LÍVIA • 25.12</span>
+              <span class="letter-stars" aria-hidden="true">✦ 🦇 ✦</span>
+            </div>
+
+            <!-- INICIO POEMA PABLO -->
+            <div class="letter-body">
+              <h2 class="letter-title">Merry Christmas, minha pessoa favorita em toda Gotham</h2>
+              <p>Entre todas as noites escuras, você sempre foi o meu melhor presente de Natal. Dos nossos rolês com os amigos até o nosso primeiro date oficial (com direito a fuga cinematográfica!), cada momento ao seu lado é o meu favorito.</p>
+              <p>Feliz Natal, Lívia. Obrigado por ser minha parceira em todas as missões — hoje e em todos os próximos Natais.</p>
+              <p class="letter-sign">Com amor, Pablo 💛🦇🎄</p>
+            </div>
+            <!-- FIM POEMA PABLO -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ CRÉDITOS DE CINEMA + SKYLINE DE GOTHAM -->
+    <footer class="gotham-footer">
+      <div class="batsignal-beam" aria-hidden="true"></div>
+      <div class="skyline-wrap" aria-hidden="true">
+        <svg class="gotham-skyline" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M0 220V165h45v-42h24v-28h18v28h22v42h38v-75h56v-35h16v35h22v75h34v-52h48v-40h10v-32h14v32h10v40h32v52h28v-88h64v-44h28v44h30v88h42v-36h44v-58h18v-24h24v24h18v58h36v36h40v-104h22v-38h12v-22h10v22h12v38h26v104h38v-64h54v-34h26v34h28v64h44v-82h40v-48h16v48h34v82h38v-48h52v-32h18v32h28v48h42v-92h48v-36h22v36h34v92h50v55H0z" fill="#060608"/>
+        </svg>
+      </div>
+      <div class="container footer-content">
+        <svg class="footer-bat" viewBox="0 0 120 56" aria-hidden="true">
+          <path d="M60 11c-2.8 0-4.6 1.2-5.8 3.2L51 7l-2.6 8.2C40.5 17.8 28.8 14.8 20.4 6c0 12-4.8 21.8-14.4 26.4 8.6 1.8 14.6 6.4 17.4 14.6 5.2-6 12.8-8.4 21-6 5.8 1.8 10.8 6 15.6 12.6 4.8-6.6 9.8-10.8 15.6-12.6 8.2-2.4 15.8 0 21 6 2.8-8.2 8.8-12.8 17.4-14.6-9.6-4.6-14.4-14.4-14.4-26.4-8.4 8.8-20.1 11.8-28 9.2L69 7l-3.2 7.2C64.6 12.2 62.8 11 60 11z"/>
+        </svg>
+        <p class="footer-credits">MERRY CHRISTMAS, LÍVIA • PRESENTE DE NATAL DO PABLO • GOTHAM 2026</p>
+        <p class="footer-sub">FEITO COM 💛 SOB A LUZ DO BAT-SINAL • 25.12</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX TELA CHEIA
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da foto" hidden>
+    <div class="lightbox-backdrop" id="lb-backdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <span class="file-chip" id="lb-chip">FILE // 01</span>
+        <button type="button" class="lb-close" id="lb-close" aria-label="Fechar foto">✕</button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto anterior">‹</button>
+        <img id="lb-img" src="" alt="">
+        <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Próxima foto">›</button>
+      </div>
+
+      <p class="lightbox-caption" id="lb-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
