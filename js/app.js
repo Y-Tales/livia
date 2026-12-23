@@ -4,17 +4,17 @@
 (() => {
   'use strict';
 
-  // ---- Dados das 16 fotos únicas (somente as 8 oficiais têm legenda) ----
+  // ---- Dados das 21 fotos únicas (14 com legendas oficiais revisadas) ----
   const PHOTOS = [
     { src: 'assets/casal/01-primeiro-evento.jpg', code: 'FILE // 01', caption: 'Nosso primeiro evento juntos (combinando de óculos ainda 🤏)' },
     { src: 'assets/casal/02-melhores-amigos.jpg', code: 'FILE // 02', caption: 'A gente com os nossos melhores amigos' },
-    { src: 'assets/casal/03-primeiro-date.jpg', code: 'FILE // 03', caption: 'Primeiro date nosso oficial, dia dos namorados, meu pai me perseguindo cheio de ódio e a primeira vez que dormi na sua casa' },
-    { src: 'assets/casal/04-centro-cidade.jpg', code: 'FILE // 04', caption: 'Primeira vez indo pro centro da cidade e não pude deixar de fotografar a sua beleza descomunal moggando-o todos ao redor' },
-    { src: 'assets/casal/05-aniversario-mae.jpg', code: 'FILE // 05', caption: 'A gente no aniversário da minha mãe, de novo comida japonesa, você disputando queda de braço com o italo' },
-    { src: 'assets/casal/06-seus-olhos.jpg', code: 'FILE // 06', caption: '“Se meus olhos te cantassem como cantam os teus\n\nEu ficaria bem, Tu ficaria bem”' },
-    { src: 'assets/casal/07-praia-coco.jpg', code: 'FILE // 07', caption: 'A gente indo pra praia pela primeira juntos, muito sol, muitas risadas, água de coco e uma foto INCRÍVEL que marcello tirou nossa' },
-    { src: 'assets/casal/08-livia-tuyo.jpg', code: 'FILE // 08', caption: 'Sua primeira foto com o Tuyo, segurando-o nos braços, tal como você segurará Benjamin em breve' },
-    { src: 'assets/casal/09-beijo-por-do-sol.jpg', code: 'FILE // 09', caption: '' },
+    { src: 'assets/casal/03-primeiro-date.jpg', code: 'FILE // 03', caption: 'Nosso primeiro date oficial, Dia dos Namorados, meu pai me perseguindo cheio de ódio e a primeira vez que dormi na sua casa' },
+    { src: 'assets/casal/04-centro-cidade.jpg', code: 'FILE // 04', caption: 'Primeira vez indo pro centro da cidade e não pude deixar de fotografar a sua beleza descomunal moggando todos ao redor' },
+    { src: 'assets/casal/05-aniversario-mae.jpg', code: 'FILE // 05', caption: 'A gente no aniversário da minha mãe, de novo comida japonesa, você disputando queda de braço com o Ítalo' },
+    { src: 'assets/casal/06-seus-olhos.jpg', code: 'FILE // 06', caption: '"Se os meus olhos te cantassem como cantam os teus\n\nEu ficaria bem, Tu ficaria bem"' },
+    { src: 'assets/casal/07-praia-coco.jpg', code: 'FILE // 07', caption: 'A gente indo pra praia pela primeira vez juntos: muito sol, muitas risadas, água de coco e uma foto INCRÍVEL que o Marcello tirou nossa' },
+    { src: 'assets/casal/08-livia-tuyo.jpg', code: 'FILE // 08', caption: 'Sua primeira foto com o Tuyo, segurando-o nos braços, tal como você segurará o Benjamin em breve' },
+    { src: 'assets/casal/09-beijo-por-do-sol.jpg', code: 'FILE // 09', caption: 'Na minha opinião, nossa melhor foto até hoje. Nunca me esqueço desse dia (a gente caçando todos os pepes 🐟🐑)' },
     { src: 'assets/casal/10-pier-agua.jpg', code: 'FILE // 10', caption: '' },
     { src: 'assets/casal/11-espelho-moletom.jpg', code: 'FILE // 11', caption: '' },
     { src: 'assets/casal/12-beijo-bochecha.jpg', code: 'FILE // 12', caption: '' },
@@ -22,6 +22,11 @@
     { src: 'assets/casal/14-noite-sorriso.jpg', code: 'FILE // 14', caption: '' },
     { src: 'assets/casal/15-alianca.jpg', code: 'FILE // 15', caption: '' },
     { src: 'assets/casal/16-infancia.jpg', code: 'FILE // 16', caption: '' },
+    { src: 'assets/casal/17-aniversario-chapeuzinho.jpg', code: 'FILE // 17', caption: 'Você no meu aniversário toda se querendo, pouco tempo antes da gente se beijar (um dos últimos resquícios de fotografia de quando você ainda era apenas minha amiga)' },
+    { src: 'assets/casal/18-aniversario-mariana.jpg', code: 'FILE // 18', caption: 'Aniversário da Mariana — nesse dia foi a primeira vez que te chamei de namorada (nas mensagens do Uber) e você ficou toda boba' },
+    { src: 'assets/casal/19-primeira-rosa.jpg', code: 'FILE // 19', caption: 'Aniversário do Ítalo: muita encheção de cara, piscina e o mais importante — essa foi a primeira rosa que eu te dei (primeira de muitas, viu 🌹)' },
+    { src: 'assets/casal/20-festa-junina.jpg', code: 'FILE // 20', caption: 'Nossa primeira "festa" junina juntos — dia traumatizante por conta do Paulo e da Lilith, porém não posso deixar passar porque estávamos igual dois pombinhos nesse dia' },
+    { src: 'assets/casal/21-familia-inteira.jpg', code: 'FILE // 21', caption: 'Essa foto é do dia em que te apresentei pra minha família praticamente inteira (tava todo nervoso nesse dia)' },
   ];
 
   // ---- Elementos principais ----
